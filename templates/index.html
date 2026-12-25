@@ -1,0 +1,42 @@
+{%extends "layout.html" %}
+
+{%block body%}
+<h1>My Recipes</h1>
+{% if my_recipes %}
+<div class="table-responsive">
+    <table class="table table table-striped table table-hover">
+    <thead class="table-dark">
+     <tr>
+        <th>Number</th>
+        <th>Title</th>
+        <th>Base Servings</th>
+
+        <th>Timestamps</th>
+        <th class="text-end">Actions</th>
+
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in my_recipes%}
+
+    <tr>
+        <td>{{loop.index}}</td>
+        <td>{{ row["title"] }}</td>
+        <td>{{ row["base_servings"] }}</td>
+        <td>{{row["created_at"]}}</td>
+        <td class="text-end"><a href='/view_recipe/{{ row["id"] }}' class="btn btn-sm btn-outline-primary me-2">View Recipe</a>
+        <form method="POST" action="/delete/{{ row['id'] }}" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+        </form></td>
+    </tr>
+
+    {% endfor %}
+</tbody>
+</table></div>
+{% else %}
+    <div class="alert alert-secondary text-center mt-3" role="alert">
+        No recipes saved yet. <a href="/add" class="alert-link">Add your first recipe</a>!
+    </div>
+{% endif %}
+
+{%endblock%}

@@ -1,0 +1,23 @@
+{%extends "layout.html" %}
+
+{%block body%}
+<div class="row justify-content-center">
+
+<div class="col-md-8">
+<form method="POST" action="/add">
+<div class="mb-3">
+    <label for="title" class="form-label">Recipe Title</label>
+    <input type="text" id="title" name="title" class="form-control" placeholder="e.g. Chocolate Chip Cookies" required>
+</div>
+<div class="mb-3">
+    <label for="base_servings" class="form-label">Base Servings</label>
+    <input type="number" step="any" min="0.1" id="base_servings" name="base_servings" class="form-control" placeholder="e.g. 4" required>
+</div>
+<div class="mb-3">
+    <label for="ingredients_raw" class="form-label">Ingredients (one per line)</label>
+    <textarea id="ingredients_raw" name="ingredients_raw" rows="8" class="form-control" placeholder="2 cups flour&#10;1 tsp salt" required></textarea>
+</div>
+<button type="submit" class="btn btn-success w-100">Save Recipe</button>
+</form>
+</div></div>
+{%endblock%}

@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="mb-3">
+    <h1>{{ title }}</h1>
+    <p class="text-muted">Original yield: {{ base_serve }} servings</p>
+</div>
+
+<form method="POST" action="/view_recipe/{{ recipe_id }}" class="mb-4">
+    <div class="mb-3">
+        <label for="target" class="form-label">Desired Servings</label>
+        <input type="number" step="any" min="0.1" name="target" id="target" value="{{ target }}" class="form-control" placeholder="Enter target servings" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Recalculate</button>
+</form>
+
+<h3>Ingredients</h3>
+<ul class="list-group">
+    {% for item in scaled_ingredients %}
+    <li class="list-group-item">
+        <input class="form-check-input me-2" type="checkbox">
+        {{ item }}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
