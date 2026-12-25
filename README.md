@@ -29,7 +29,7 @@ A Flask-based web application that allows users to manage their personal recipe 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/recipe-scaler.git
+git clone https://github.com/kokos-lab17/recipe-scaler.git
 cd recipe-scaler
 ```
 
