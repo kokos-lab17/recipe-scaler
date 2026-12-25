@@ -1,7 +1,7 @@
 # Python
 __pycache__/
 *.py[cod]
-
+flask_session
 # Virtual environments
 .venv/
 venv/
